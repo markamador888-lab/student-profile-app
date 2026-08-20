@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: Colors.deepPurple,
       ),
-      home: ProfilePage(),
+      home: const ProfilePage(),
     );
   }
 }
@@ -23,13 +24,29 @@ class MyApp extends StatelessWidget {
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
+  Future<void> openGithub() async {
+    final Uri url = Uri.parse(
+      'https://github.com/markamador888-lab/student-profile-app',
+    );
+
+    if (await canLaunchUrl(url)) {
+      await launchUrl(
+        url,
+        mode: LaunchMode.externalApplication,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[200],
       appBar: AppBar(
         backgroundColor: Colors.deepPurple,
-        title: Text('My Student Profile'),
+        title: const Text(
+          'My Student Profile',
+          style: TextStyle(color: Colors.white),
+        ),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -37,8 +54,8 @@ class ProfilePage extends StatelessWidget {
           children: [
             Container(
               width: double.infinity,
-              padding: EdgeInsets.only(top: 30, bottom: 20),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.only(top: 30, bottom: 20),
+              decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
                     Colors.deepPurple,
@@ -54,13 +71,13 @@ class ProfilePage extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  CircleAvatar(
+                  const CircleAvatar(
                     radius: 55,
                     backgroundColor: Colors.white,
                     backgroundImage: AssetImage('assets/pfp.jpg'),
                   ),
-                  SizedBox(height: 10),
-                  Text(
+                  const SizedBox(height: 10),
+                  const Text(
                     'Mark Christian S. Amador',
                     style: TextStyle(
                       fontSize: 22,
@@ -68,7 +85,7 @@ class ProfilePage extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
-                  Text(
+                  const Text(
                     '"Mork"',
                     style: TextStyle(
                       fontSize: 16,
@@ -78,19 +95,21 @@ class ProfilePage extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 20),
+
+            const SizedBox(height: 20),
+
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Card(
                 elevation: 4,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(
                     children: [
-                      Padding(
+                      const Padding(
                         padding: EdgeInsets.only(top: 5, bottom: 5),
                         child: Text(
                           'Personal Information',
@@ -101,13 +120,18 @@ class ProfilePage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Divider(),
-                      ListTile(
-                        leading: Icon(Icons.cake, color: Colors.deepPurple),
+                      const Divider(),
+
+                      const ListTile(
+                        leading: Icon(
+                          Icons.cake,
+                          color: Colors.deepPurple,
+                        ),
                         title: Text('Age'),
                         subtitle: Text('21 years old'),
                       ),
-                      ListTile(
+
+                      const ListTile(
                         leading: Icon(
                           Icons.calendar_today,
                           color: Colors.deepPurple,
@@ -115,12 +139,17 @@ class ProfilePage extends StatelessWidget {
                         title: Text('Birthday'),
                         subtitle: Text('September 12, 2004'),
                       ),
-                      ListTile(
-                        leading: Icon(Icons.home, color: Colors.deepPurple),
+
+                      const ListTile(
+                        leading: Icon(
+                          Icons.home,
+                          color: Colors.deepPurple,
+                        ),
                         title: Text('Address'),
                         subtitle: Text('Mamatid, Cabuyao, Laguna'),
                       ),
-                      ListTile(
+
+                      const ListTile(
                         leading: Icon(
                           Icons.favorite,
                           color: Colors.deepPurple,
@@ -128,7 +157,8 @@ class ProfilePage extends StatelessWidget {
                         title: Text('Hobby'),
                         subtitle: Text('Coding and PC games'),
                       ),
-                      ListTile(
+
+                      const ListTile(
                         leading: Icon(
                           Icons.format_quote,
                           color: Colors.deepPurple,
@@ -138,7 +168,8 @@ class ProfilePage extends StatelessWidget {
                           "Don't do to others what you don't want done to you.",
                         ),
                       ),
-                      ListTile(
+
+                      const ListTile(
                         leading: Icon(
                           Icons.school,
                           color: Colors.deepPurple,
@@ -146,7 +177,8 @@ class ProfilePage extends StatelessWidget {
                         title: Text('Course/Program'),
                         subtitle: Text('BS Information Technology'),
                       ),
-                      Row(
+
+                      const Row(
                         children: [
                           Expanded(
                             child: ListTile(
@@ -175,19 +207,21 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 15),
+
+            const SizedBox(height: 15),
+
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Card(
                 elevation: 4,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(
                     children: [
-                      Padding(
+                      const Padding(
                         padding: EdgeInsets.only(top: 5, bottom: 5),
                         child: Text(
                           'Academic Information',
@@ -198,8 +232,9 @@ class ProfilePage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Divider(),
-                      ListTile(
+                      const Divider(),
+
+                      const ListTile(
                         leading: Icon(
                           Icons.menu_book,
                           color: Colors.deepPurple,
@@ -209,7 +244,8 @@ class ProfilePage extends StatelessWidget {
                           'Mobile Application Development',
                         ),
                       ),
-                      ListTile(
+
+                      const ListTile(
                         leading: Icon(
                           Icons.code,
                           color: Colors.deepPurple,
@@ -217,7 +253,8 @@ class ProfilePage extends StatelessWidget {
                         title: Text('Programming Language'),
                         subtitle: Text('Dart and Java'),
                       ),
-                      ListTile(
+
+                      const ListTile(
                         leading: Icon(
                           Icons.build,
                           color: Colors.deepPurple,
@@ -230,27 +267,31 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 20),
+
+            const SizedBox(height: 20),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton.icon(
                   onPressed: () {},
-                  icon: Icon(Icons.email),
-                  label: Text('Contact Me'),
+                  icon: const Icon(Icons.email),
+                  label: const Text('Contact Me'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.deepPurple,
                     foregroundColor: Colors.white,
                   ),
                 ),
-                SizedBox(width: 10),
+
+                const SizedBox(width: 10),
+
                 TextButton.icon(
-                  onPressed: () {},
-                  icon: Icon(
+                  onPressed: openGithub,
+                  icon: const Icon(
                     Icons.code,
                     color: Colors.deepPurple,
                   ),
-                  label: Text(
+                  label: const Text(
                     'My Github',
                     style: TextStyle(
                       color: Colors.deepPurple,
@@ -259,15 +300,21 @@ class ProfilePage extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 20),
+
+            const SizedBox(height: 20),
+
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: 10,
+              ),
               child: Image.asset(
                 'assets/logo.png',
                 height: 120,
               ),
             ),
-            SizedBox(height: 20),
+
+            const SizedBox(height: 20),
           ],
         ),
       ),
